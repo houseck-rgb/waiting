@@ -64,13 +64,13 @@ img{-webkit-user-drag:none;pointer-events:none}
 .f{background:transparent;border:0;outline:0;color:#16120c;font-weight:700;font-size:6.2cqw;padding:0 3.5cqw;border-radius:2.4cqw}
 .f:focus-visible{outline:none;box-shadow:inset 0 0 0 .6cqw #f6dc9a}
 #name{left:7.9%;top:44%;width:53.1%;height:7.1%}
-#nameLbl{display:none}
-/* 가로 태블릿: 성함 입력란 크게 (왼쪽으로 넓히고 높이·글자 키움) */
+/* 가로 태블릿: 화면 전체를 비율 그대로 1.22배 (위·아래 반짝이 띠만 살짝 잘림) */
 @media (orientation:landscape) and (min-width:700px){
-  #name{left:-48%;top:40.3%;width:110%;height:12.4%;background:#fff;border:.45cqw solid #d8b46a;border-radius:3cqw;font-size:8.6cqw;padding:0 5cqw;box-shadow:0 0 0 .3cqw #3a2a10,0 0 0 .7cqw #8a6a2c,0 0 3cqw #d8b46a55}
-  #name:focus,#name:focus-visible{box-shadow:0 0 0 .3cqw #3a2a10,0 0 0 .9cqw #f6dc9a,0 0 5cqw #f6dc9a88}
-  #nameLbl{display:block;left:-46%;top:36.4%;color:#f3e7c9;font-weight:700;font-size:4.2cqw}
+  #vReg.on{height:100vh;height:100svh;overflow:hidden;background:url(band_top.webp) left 50% top -10.98svh/auto 19.52svh repeat-x,url(band_bot.webp) left 50% bottom -10.98svh/auto 19.52svh repeat-x,#130e0d}
+  .stage{flex:none;width:calc(122vh*941/1672);width:calc(122svh*941/1672)}
+  #toList{bottom:10.5%}
 }
+
 #ppl{left:64%;top:44%;width:20.9%;height:7.1%;text-align:center;padding:0}
 #plus{left:83%;top:40.8%;width:8cqw;height:8cqw;border-radius:50%}
 #plus[aria-expanded=true]::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 .5cqw #f6dc9a}
@@ -88,7 +88,6 @@ img{-webkit-user-drag:none;pointer-events:none}
 </style>
 <section class="view on" id="vReg">
 <form id="form" class="stage" autocomplete="off">
-  <label id="nameLbl" for="name">성함</label>
   <input class="f" id="name" maxlength="20" enterkeyhint="next" aria-label="성함">
   <input class="f" id="ppl" type="number" inputmode="numeric" min="1" max="50" enterkeyhint="done" aria-label="인원">
   <button type="button" id="plus" aria-label="연락처 입력란 열기" aria-expanded="false" aria-controls="phoneWrap"></button>
